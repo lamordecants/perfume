@@ -1,0 +1,29 @@
+/* Keeps the dark editorial concept; the arch (a perfume niche) is the signature shape. */
+.image-frame,.card-image-button{border-radius:999px 999px 8px 8px;overflow:hidden}
+.card-image-button img{transition:transform .6s var(--ease)}
+@media(hover:hover){.card-image-button:hover img{transform:scale(1.06)}
+.button-primary:hover{transform:translateY(-2px)}}
+.button-primary{border-radius:40px;transition:transform .2s}
+.product-card{background:#211e21;border:1px solid var(--line);border-radius:999px 999px 12px 12px;padding:8px 8px 14px}
+.hero h1,.section-top h2{letter-spacing:-.02em;text-wrap:balance}
+.hero-description{font-size:14px;max-width:46ch}
+.sort{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:14px;color:var(--muted)}
+.sort select{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:30px;padding:10px 14px;min-height:44px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .5s,transform .5s var(--ease)}
+.reveal.shown{opacity:1;transform:none}
+.bump{animation:bump .4s var(--ease)}
+@keyframes bump{50%{transform:scale(1.08)}}
+.cart-bar{display:none}
+@media(min-width:901px){.site-header{position:sticky;top:0;backdrop-filter:blur(12px)}.header-inner{min-height:80px}}
+@media(max-width:900px){
+.cart-bar{display:block;position:fixed;z-index:20;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));min-height:52px;border-radius:40px;background:var(--ink);color:var(--bg);font-weight:700;box-shadow:0 8px 24px #0008}
+.site-footer{padding-bottom:90px}
+.toast{bottom:80px}}
+@media(max-width:600px){
+input,textarea,select{font-size:16px!important}
+.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card-sizes{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card-bottom{flex-direction:column;align-items:stretch;gap:8px}
+.card-order{min-height:44px}
+dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:20px 20px 0 0;max-height:92dvh}}
+@media(prefers-reduced-motion:reduce){.bump{animation:none}.card-image-button img,.button-primary{transition:none}}
