@@ -48,6 +48,12 @@ dialog{color:var(--ink);background:#211d20;border:1px solid #ffffff30;padding:0;
 .order-size-selector .size-options{grid-template-columns:repeat(6,minmax(0,1fr))}
 @media(max-width:600px){.size-option{min-height:44px;font-size:12px}.hero .size-options{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}.size-selector{max-width:none}.card-sizes{gap:5px}.card-sizes .size-option{font-size:11px;padding:7px 2px}.card-price{font-size:13px}.pricing-note{font-size:10px}.order-size-selector .size-options{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:360px){.hero .size-options{grid-template-columns:repeat(3,minmax(0,1fr))}.card-sizes{gap:4px}.card-sizes .size-option{font-size:10px}}
+
+/* WhatsApp fallback remains available independently of FormSubmit. */
+.order-backup{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.backup-label{font-size:11px;color:var(--muted);line-height:1.7;margin:0 0 12px}
+.button-whatsapp{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;min-height:50px;padding:14px 20px;border:1px solid #71c89a;color:#b4edcc;background:#33805418;font-size:10px;letter-spacing:.12em;font-weight:600;transition:background .2s,border-color .2s}
+.button-whatsapp:hover{background:#33805435;border-color:#a2dfbc}
 </style>
 </head>
 <body>
@@ -122,7 +128,7 @@ dialog{color:var(--ink);background:#211d20;border:1px solid #ffffff30;padding:0;
     </div></section>
   </main>
 
-  <footer class="site-footer"><div class="shell footer-inner"><div><span class="footer-brand">lamordecants</span><p class="footer-note">The fragrance edit by lamordecants. Prices in Bangladeshi taka.</p></div><div class="footer-links"><a href="tel:+8801743599248">Contact</a><a href="/cdn-cgi/l/email-protection#214d404c4e53454442404f555261464c40484d0f424e4c">Email the store</a><a href="#">Back to top ↑</a></div></div></footer>
+  <footer class="site-footer"><div class="shell footer-inner"><div><span class="footer-brand">lamordecants</span><p class="footer-note">The fragrance edit by lamordecants. Prices in Bangladeshi taka.</p></div><div class="footer-links"><a href="tel:+8801743599248">Contact</a><a href="/cdn-cgi/l/email-protection#ef838e82809d8b8a8c8e819b9caf88828e8683c18c8082">Email the store</a><a href="#">Back to top ↑</a></div></div></footer>
 
   <dialog id="detailDialog" aria-labelledby="detailTitle" aria-describedby="detailDescription"><div class="dialog-inner">
     <button class="dialog-close" data-close type="button" aria-label="Close fragrance details">×</button>
@@ -154,7 +160,13 @@ dialog{color:var(--ink);background:#211d20;border:1px solid #ffffff30;padding:0;
       <div class="totals"><span>Estimated subtotal</span><strong id="orderSubtotal" aria-live="polite"></strong></div>
       <p class="order-fine-print">Prices are temporary estimates based on an assumed 100 ml reference. The store must confirm actual decant prices, delivery charges and final total before payment. Do not enter card numbers, PINs or passwords.</p>
       <p class="order-fine-print">By placing an order, you agree to send these details through FormSubmit to lamordecants for order processing. You may need to complete an anti-spam check. Fields marked * are required.</p>
-      <button class="button-primary form-submit" id="placeOrder" type="submit">PLACE ORDER <span aria-hidden="true">↗</span></button><p class="form-status" id="orderStatus" role="status" aria-live="polite"></p>
+      <button class="button-primary form-submit" id="placeOrder" type="submit">PLACE ORDER <span aria-hidden="true">↗</span></button>
+      <div class="order-backup">
+        <p class="backup-label">Prefer WhatsApp, or having trouble submitting?</p>
+        <a class="button-whatsapp" id="whatsappOrder" href="https://wa.me/8801743599248" target="_blank" rel="noopener noreferrer" aria-describedby="whatsappHint">ORDER VIA WHATSAPP <span aria-hidden="true">↗</span></a>
+        <p class="order-fine-print" id="whatsappHint">Opens a prepared message with the order and contact details entered above. Review it and tap Send in WhatsApp. If the email submission failed, return here to use this backup. Check with the store before resending to avoid duplicate orders.</p>
+      </div>
+      <p class="form-status" id="orderStatus" role="status" aria-live="polite"></p>
     </form>
   </div></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
@@ -477,6 +489,43 @@ dialog{color:var(--ink);background:#211d20;border:1px solid #ffffff30;padding:0;
   }, {passive:true});
   $('imageFrame').addEventListener('touchcancel', () => { touchStart = null; }, {passive:true});
 
+  // User-initiated WhatsApp backup: opens a draft, never sends automatically.
+  $('whatsappOrder').addEventListener('click', event => {
+    if (!form.reportValidity()) { event.preventDefault(); return; }
+    if (!navigator.onLine) {
+      event.preventDefault();
+      $('orderStatus').textContent = 'You appear to be offline. Reconnect before opening WhatsApp. No order has been sent.';
+      return;
+    }
+    updateOrder();
+    const p = products[orderIndex];
+    const data = new FormData(form);
+    const value = name => String(data.get(name) || '').trim();
+    const count = Number(quantity.value);
+    const lines = [
+      'Hello lamordecants! I would like to request an order.', '',
+      'Fragrance: ' + p.brand + ' — ' + p.name,
+      'Decant size: ' + selectedSizes[orderIndex] + ' ml',
+      'Quantity: ' + count,
+      'Estimated unit price: ' + money(unitPrice(orderIndex)),
+      'Estimated product subtotal: ' + money(unitPrice(orderIndex) * count), '',
+      'Name: ' + value('name'),
+      'Phone: ' + value('phone'),
+      ...(value('email') ? ['Email: ' + value('email')] : []),
+      'Billing / delivery address: ' + value('address'),
+      'City: ' + value('city'),
+      'Country: ' + value('country'),
+      ...(value('postal') ? ['Postal code: ' + value('postal')] : []),
+      ...(value('notes') ? ['Order notes: ' + value('notes')] : []), '',
+      'Prices are temporary proportional estimates using an assumed 100 ml reference; reference bottle sizes are unverified.',
+      'Please confirm actual decant prices, availability, delivery charges, final total and payment instructions.',
+      'No payment has been collected. Please check for a duplicate if this enquiry was already submitted through the website.'
+    ];
+    // Only send these details to WhatsApp after this explicit button click.
+    event.currentTarget.href = 'https://wa.me/8801743599248?text=' + encodeURIComponent(lines.join('\n'));
+    $('orderStatus').textContent = 'A WhatsApp message is prepared. Review it and tap Send in WhatsApp. This page has not sent or confirmed an order.';
+  });
+
   form.addEventListener('submit', event => {
     if (sending) { event.preventDefault(); return; }
     if (!form.reportValidity()) { event.preventDefault(); return; }
@@ -518,6 +567,6 @@ dialog{color:var(--ink);background:#211d20;border:1px solid #ffffff30;padding:0;
   updateOrder();
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a69f5ed1c8f7fb3a',t:'MTc5NzI3Mzk3Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a69f5ed1c8f7fb3a',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a69f72ed9dc5aed9',t:'MTc5NzI3NDgwMA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a69f72ed9dc5aed9',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
