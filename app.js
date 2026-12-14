@@ -522,45 +522,25 @@
     $('orderStatus').textContent = 'A WhatsApp message is prepared. Review it and tap Send in WhatsApp. This page has not sent or confirmed an order.';
   });
 
-  form.addEventListener('submit', async event => {
-    event.preventDefault();
-    if (sending) return;
-    if (checkoutMode === 'cart' && !cart.length) { $('orderStatus').textContent = 'Your cart is empty. Add a fragrance before checking out.'; return; }
-    if (!form.reportValidity()) return;
+  form.addEventListener('submit', event => {
+    if (sending) { event.preventDefault(); return; }
+    if (checkoutMode === 'cart' && !cart.length) { event.preventDefault(); $('orderStatus').textContent = 'Your cart is empty. Add a fragrance before checking out.'; return; }
+    if (!form.reportValidity()) { event.preventDefault(); return; }
     if (!/^https?:$/.test(location.protocol)) {
+      event.preventDefault();
       $('orderStatus').textContent = 'Direct orders require the live website. Upload index.html to your web host and open its HTTPS address first. No order has been sent.';
       return;
     }
     if (!navigator.onLine) {
-      $('orderStatus').textContent = 'You appear to be offline. Reconnect and try again. No order has been sent.'; return;
+      event.preventDefault(); $('orderStatus').textContent = 'You appear to be offline. Reconnect and try again. No order has been sent.'; return;
     }
     updateOrder();
     const reference = 'LD-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2,6).toUpperCase();
     $('orderReference').value = reference;
     sending = true;
     submit.disabled = true;
-    submit.textContent = 'SENDING…';
-    $('orderStatus').textContent = 'Sending your order…';
-    const wasCart = checkoutMode === 'cart';
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 20000);
-    try {
-      const response = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
-        method: 'POST', body: JSON.stringify(Object.fromEntries(new FormData(form))), headers: {'Content-Type': 'application/json', Accept: 'application/json'}, signal: controller.signal
-      });
-      const result = await response.json();
-      if (!response.ok || String(result.success) !== 'true') throw new Error(result.message || 'Rejected');
-      if (wasCart) { cart.length = 0; persistCart(); }
-      $('orderStatus').textContent = 'Order request sent. Reference: ' + reference + '. The store will contact you to confirm.';
-      submit.textContent = 'SENT ✓';
-    } catch {
-      $('orderStatus').textContent = 'We could not confirm your order was sent (reference ' + reference + '). Please use the WhatsApp button and mention this reference.';
-      submit.disabled = false;
-      submit.innerHTML = 'PLACE ORDER <span aria-hidden="true">↗</span>';
-    } finally {
-      clearTimeout(timer);
-      sending = false;
-    }
+    submit.textContent = 'CONTINUING…';
+    $('orderStatus').textContent = 'Continuing to FormSubmit. Your order is not yet confirmed.';
   });
   window.addEventListener('pageshow', () => {
     sending = false; submit.disabled = false;
