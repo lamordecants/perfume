@@ -546,7 +546,7 @@
     const timer = setTimeout(() => controller.abort(), 20000);
     try {
       const response = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
-        method: 'POST', body: new FormData(form), headers: {Accept: 'application/json'}, signal: controller.signal
+        method: 'POST', body: JSON.stringify(Object.fromEntries(new FormData(form))), headers: {'Content-Type': 'application/json', Accept: 'application/json'}, signal: controller.signal
       });
       const result = await response.json();
       if (!response.ok || String(result.success) !== 'true') throw new Error(result.message || 'Rejected');
