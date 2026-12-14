@@ -1,10 +1,9 @@
-/* Keeps the dark editorial concept; the arch (a perfume niche) is the signature shape. */
-.card-image-button{border-radius:999px 999px 8px 8px;overflow:hidden}
+/* Keeps the dark editorial concept and the original image and card shapes. */
+.card-image-button{overflow:hidden}
 .card-image-button img{transition:transform .6s var(--ease)}
 @media(hover:hover){.card-image-button:hover img{transform:scale(1.06)}
 .button-primary:hover{transform:translateY(-2px)}}
 .button-primary{border-radius:40px;transition:transform .2s}
-.product-card{background:#211e21;border:1px solid var(--line);border-radius:999px 999px 12px 12px;padding:8px 8px 14px}
 .hero h1,.section-top h2{letter-spacing:-.02em;text-wrap:balance}
 .hero-description{font-size:14px;max-width:46ch}
 .sort{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:14px;color:var(--muted)}
