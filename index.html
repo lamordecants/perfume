@@ -54,6 +54,24 @@ dialog{color:var(--ink);background:#211d20;border:1px solid #ffffff30;padding:0;
 .backup-label{font-size:11px;color:var(--muted);line-height:1.7;margin:0 0 12px}
 .button-whatsapp{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;min-height:50px;padding:14px 20px;border:1px solid #71c89a;color:#b4edcc;background:#33805418;font-size:10px;letter-spacing:.12em;font-weight:600;transition:background .2s,border-color .2s}
 .button-whatsapp:hover{background:#33805435;border-color:#a2dfbc}
+
+/* Persistent multi-fragrance cart; only product IDs, sizes and quantities are stored. */
+.header-nav .cart-link{display:flex;align-items:center;gap:8px;min-height:44px;font-size:10px;letter-spacing:.12em;padding:0;color:var(--accent)}
+.cart-item{display:grid;grid-template-columns:62px minmax(0,1fr) auto;align-items:start;gap:14px;padding:20px 0;border-top:1px solid var(--line)}
+.cart-item>img{width:62px;height:76px;object-fit:cover;border-radius:2px}
+.cart-item h3{font:400 19px/1.25 var(--serif);margin:0 0 7px;overflow-wrap:anywhere}
+.cart-item-meta{font-size:10px;color:var(--muted);margin:0 0 12px}
+.cart-item-tools{display:flex;gap:15px;align-items:center;flex-wrap:wrap}
+.cart-line-quantity{width:30px;text-align:center;font-size:13px;font-variant-numeric:tabular-nums}
+.cart-remove{font-size:10px;text-decoration:underline;color:var(--muted);min-height:44px;padding:5px 0}
+.cart-line-total{font-size:12px;font-weight:400;color:#d8bd87;white-space:nowrap;padding-top:4px}
+.cart-empty{padding:30px 0;color:var(--muted);font-size:13px}
+.checkout-cart-summary{border-block:1px solid var(--line);padding:18px 0;margin:20px 0;font-size:12px}
+.checkout-cart-summary>strong{font-size:13px;font-weight:400;color:var(--accent)}
+.checkout-cart-summary ul{padding-left:18px;margin:12px 0 0;color:var(--muted);font-size:11px;line-height:1.9}
+.checkout-cart-summary li+li{margin-top:12px}
+@media(max-width:600px){.header-inner{gap:9px}.header-nav{gap:7px}.header-nav .cart-link{font-size:9px;letter-spacing:0;gap:4px}.header-nav .cart-link .saved-count{min-width:20px;width:auto;padding:0 4px;font-size:9px}.contact{padding-inline:8px}.cart-item{grid-template-columns:49px minmax(0,1fr);gap:12px}.cart-item>img{width:49px;height:63px}.cart-line-total{grid-column:2;padding-top:0;margin-top:-4px}.cart-item h3{font-size:18px}.cart-item-tools{gap:14px}.identity{min-width:0}.wordmark{letter-spacing:.07em}}
+@media(max-width:360px){.wordmark{font-size:10px}.header-nav{gap:5px}.header-inner{gap:7px}.byline{letter-spacing:.08em}.contact{padding-inline:6px}}
 </style>
 </head>
 <body>
@@ -67,6 +85,7 @@ dialog{color:var(--ink);background:#211d20;border:1px solid #ffffff30;padding:0;
       <nav class="header-nav" aria-label="Main navigation">
         <a class="collection-link" id="collectionLink" href="#collection">The collection <span aria-hidden="true">↙</span></a>
         <a class="saved-link" id="savedLink" href="#collection"><span class="saved-label">Saved</span><span class="saved-count" id="savedCount">0</span></a>
+        <button class="cart-link" id="openCart" type="button" aria-label="Open cart, 0 items">CART <span class="saved-count" id="cartCount">0</span></button>
         <a class="contact" href="tel:+8801743599248" aria-label="Contact lamordecants by phone">CONTACT <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
       </nav>
     </div>
@@ -85,7 +104,7 @@ dialog{color:var(--ink);background:#211d20;border:1px solid #ffffff30;padding:0;
             <ul class="notes" id="heroNotes" aria-label="Scent character"><li>Sweet</li><li>Creamy</li><li>Floral</li></ul>
             <div class="size-selector"><p class="size-label">CHOOSE YOUR DECANT SIZE</p><div class="size-options" id="heroSizes" role="group" aria-label="Featured fragrance size"></div></div>
             <div class="price-row"><span class="hero-price" id="heroPrice">BDT 116</span><span class="price-caption"><span id="heroSizeLabel">Estimated · 2 ml</span><br>Final price confirmed by store</span></div>
-            <div class="hero-actions"><button class="button-primary" id="heroOrder" type="button">ORDER THIS SCENT <span aria-hidden="true">↗</span></button><button class="text-button" id="heroDiscover" type="button">Explore the scent <span aria-hidden="true">+</span></button></div>
+            <div class="hero-actions"><button class="button-primary" id="heroOrder" type="button">ADD TO CART <span aria-hidden="true">↗</span></button><button class="text-button" id="heroDiscover" type="button">Explore the scent <span aria-hidden="true">+</span></button></div>
           </div>
           <div class="hero-visual">
             <div class="image-frame" id="imageFrame">
@@ -114,7 +133,7 @@ dialog{color:var(--ink);background:#211d20;border:1px solid #ffffff30;padding:0;
           <div class="filters" role="group" aria-label="Filter collection"><button class="filter" type="button" data-filter="all" aria-pressed="true">All fragrances · 10</button><button class="filter" type="button" data-filter="saved" aria-pressed="false">Your saved edit · <span id="savedFilterCount">0</span></button></div>
           <div class="search"><label class="sr-only" for="search">Search by fragrance, brand or scent note</label><input id="search" type="search" placeholder="Search a scent, brand or note" autocomplete="off" maxlength="100"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></div>
         </div>
-        <p class="pricing-note">Temporary price estimates: current listed price ÷ 100 × selected ml. This uses an assumed 100 ml reference—not verified bottle sizes. Final decant prices are confirmed by the store.</p>
+        
         <p class="result-count" id="resultCount" role="status" aria-live="polite">10 fragrances in the collection</p>
         <div class="product-grid" id="productGrid"></div>
         <div class="empty-state" id="emptyState" hidden><p id="emptyTitle">No scents found.</p><div id="emptyDescription">Try a different name, brand or scent note.</div><button id="resetFilters" type="button">Explore all fragrances</button></div>
@@ -128,7 +147,7 @@ dialog{color:var(--ink);background:#211d20;border:1px solid #ffffff30;padding:0;
     </div></section>
   </main>
 
-  <footer class="site-footer"><div class="shell footer-inner"><div><span class="footer-brand">lamordecants</span><p class="footer-note">The fragrance edit by lamordecants. Prices in Bangladeshi taka.</p></div><div class="footer-links"><a href="tel:+8801743599248">Contact</a><a href="/cdn-cgi/l/email-protection#ef838e82809d8b8a8c8e819b9caf88828e8683c18c8082">Email the store</a><a href="#">Back to top ↑</a></div></div></footer>
+  <footer class="site-footer"><div class="shell footer-inner"><div><span class="footer-brand">lamordecants</span><p class="footer-note">The fragrance edit by lamordecants. Prices in Bangladeshi taka.</p></div><div class="footer-links"><a href="tel:+8801743599248">Contact</a><a href="/cdn-cgi/l/email-protection#b7dbd6dad8c5d3d2d4d6d9c3c4f7d0dad6dedb99d4d8da">Send email</a><a href="#">Back to top ↑</a></div></div></footer>
 
   <dialog id="detailDialog" aria-labelledby="detailTitle" aria-describedby="detailDescription"><div class="dialog-inner">
     <button class="dialog-close" data-close type="button" aria-label="Close fragrance details">×</button>
@@ -136,16 +155,26 @@ dialog{color:var(--ink);background:#211d20;border:1px solid #ffffff30;padding:0;
     <img class="detail-image" id="detailImage" alt="" width="500" height="240" decoding="async">
     <p class="dialog-description" id="detailDescription"></p><ul class="notes" id="detailNotes" aria-label="Scent character"></ul>
     <div class="size-selector"><p class="size-label">CHOOSE YOUR DECANT SIZE</p><div class="size-options" id="detailSizes" role="group" aria-label="Fragrance details size"></div></div><p class="detail-price" id="detailPrice"></p><p class="dialog-description">Decant price is a temporary proportional estimate using the current listed price as an assumed 100 ml reference. Actual bottle sizes are unverified. Please confirm the decant price, availability, delivery charges and final total with the store. Images are illustrative; packaging may vary.</p>
-    <div class="detail-actions"><button class="button-primary" id="detailOrder" type="button">ORDER THIS SCENT <span aria-hidden="true">↗</span></button><button class="text-button" id="detailView" type="button">View in the edit ↗</button></div>
+    <div class="detail-actions"><button class="button-primary" id="detailOrder" type="button">ADD TO CART <span aria-hidden="true">↗</span></button><button class="text-button" id="detailBuyNow" type="button">Order now ↗</button><button class="text-button" id="detailView" type="button">View in the edit ↗</button></div>
+  </div></dialog>
+
+  <dialog id="cartDialog" aria-labelledby="cartTitle"><div class="dialog-inner">
+    <button class="dialog-close" data-close type="button" aria-label="Close cart">×</button>
+    <p class="dialog-kicker">YOUR FRAGRANCE EDIT</p><h2 class="dialog-title" id="cartTitle" tabindex="-1" autofocus>Your cart.</h2>
+    <p class="dialog-description">Review your selected sizes and quantities. Prices are estimates; the store will confirm availability, delivery and the final total.</p>
+    <div id="cartEmpty" class="cart-empty"><p>Your cart is waiting for its first scent.</p><button class="text-button" id="continueShopping" type="button">Continue exploring ↗</button></div>
+    <div id="cartContents" hidden><div id="cartItems"></div><div class="totals"><span>Estimated subtotal</span><strong id="cartSubtotal" aria-live="polite"></strong></div><p class="order-fine-print">Delivery and payment are confirmed separately. Items remain in your cart until you remove them; submitting an enquiry does not confirm an order.</p><button class="button-primary form-submit" id="checkoutCart" type="button">CHECKOUT <span aria-hidden="true">↗</span></button></div>
+    <p class="sr-only" id="cartAnnouncement" aria-live="polite"></p>
   </div></dialog>
 
   <dialog id="orderDialog" aria-labelledby="orderTitle" aria-describedby="orderIntroduction"><div class="dialog-inner">
     <button class="dialog-close" data-close type="button" aria-label="Close order form">×</button>
     <p class="dialog-kicker">YOUR NEXT SIGNATURE</p><h2 class="dialog-title" id="orderTitle">Make it yours.</h2><p class="dialog-description" id="orderIntroduction">Enter your billing and delivery details to request this fragrance. No payment is collected here. The store will confirm your order.</p>
     <form id="billingForm" action="https://formsubmit.co/lamordecants@gmail.com" method="POST" accept-charset="UTF-8">
-      <input type="hidden" name="_subject" id="orderSubject" value="New fragrance order — lamordecants"><input type="hidden" name="_template" value="table"><input type="hidden" name="Product" id="orderProductField"><input type="hidden" name="Unit price" id="orderUnitField"><input type="hidden" name="Size" id="orderSizeField"><input type="hidden" name="Pricing basis" value="TEMPORARY ESTIMATE: original listed price divided by assumed 100 ml reference, multiplied by selected ml. Reference bottle sizes unverified. Store must confirm actual decant price."><input type="hidden" name="Product subtotal" id="orderSubtotalField"><input type="hidden" name="Order reference" id="orderReference"><input type="hidden" name="Delivery charges" value="To be confirmed by the store"><input type="hidden" name="Payment status" value="No payment collected. Store must confirm availability, final total and payment instructions.">
+      <input type="hidden" name="_subject" id="orderSubject" value="New fragrance order — lamordecants"><input type="hidden" name="_template" value="table"><input type="hidden" name="Product" id="orderProductField"><input type="hidden" name="Unit price" id="orderUnitField"><input type="hidden" name="Size" id="orderSizeField"><input type="hidden" name="Pricing basis" value="TEMPORARY ESTIMATE: original listed price divided by assumed 100 ml reference, multiplied by selected ml. Reference bottle sizes unverified. Store must confirm actual decant price."><input type="hidden" name="Product subtotal" id="orderSubtotalField"><input type="hidden" name="Cart items" id="cartItemsField" disabled><input type="hidden" name="Total units" id="cartUnitsField" disabled><input type="hidden" name="Order reference" id="orderReference"><input type="hidden" name="Delivery charges" value="To be confirmed by the store"><input type="hidden" name="Payment status" value="No payment collected. Store must confirm availability, final total and payment instructions.">
       <div class="honeypot" aria-hidden="true"><label>Leave this field empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
-      <div class="order-summary"><img id="orderImage" alt="" width="64" height="72"><div class="summary-copy"><strong id="orderProduct"></strong><small id="orderUnit"></small></div><div class="quantity"><button id="quantityMinus" type="button" aria-label="Decrease quantity">−</button><label class="sr-only" for="quantity">Quantity</label><input id="quantity" name="quantity" type="number" min="1" max="99" step="1" value="1" inputmode="numeric" required><button id="quantityPlus" type="button" aria-label="Increase quantity">+</button></div></div>
+      <div id="cartCheckoutSummary" class="checkout-cart-summary" hidden></div>
+      <div class="order-summary" id="singleOrderSummary"><img id="orderImage" alt="" width="64" height="72"><div class="summary-copy"><strong id="orderProduct"></strong><small id="orderUnit"></small></div><div class="quantity"><button id="quantityMinus" type="button" aria-label="Decrease quantity">−</button><label class="sr-only" for="quantity">Quantity</label><input id="quantity" name="quantity" type="number" min="1" max="99" step="1" value="1" inputmode="numeric" required><button id="quantityPlus" type="button" aria-label="Increase quantity">+</button></div></div>
       <div class="size-selector order-size-selector"><p class="size-label">DECANT SIZE</p><div class="size-options" id="orderSizes" role="group" aria-label="Order decant size"></div></div>
       <div class="form-grid">
         <label class="field" for="customerName">Full name *<input id="customerName" name="name" autocomplete="name" maxlength="120" required></label>
@@ -182,13 +211,17 @@ dialog{color:var(--ink);background:#211d20;border:1px solid #ffffff30;padding:0;
   const SIZES = [2, 5, 8, 10, 15, 30];
   const REFERENCE_ML = 100;
   const selectedSizes = products.map(() => 2);
-  const unitPrice = index => Math.round(products[index].price * selectedSizes[index] / REFERENCE_ML * 100) / 100;
+  const priceFor = (index, ml) => Math.round(products[index].price * ml / REFERENCE_ML * 100) / 100;
+  const unitPrice = index => priceFor(index, selectedSizes[index]);
   const two = value => String(value).padStart(2, '0');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const heart = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>';
   products[0].image = $('heroImage').src;
   let active = 0;
   let orderIndex = 0;
+  let checkoutMode = 'single';
+  let cart = [];
+  const CART_KEY = 'lamordecants-cart-v1';
   let detailIndex = 0;
   let saved = new Set();
   let filter = 'all';
@@ -200,6 +233,7 @@ dialog{color:var(--ink);background:#211d20;border:1px solid #ffffff30;padding:0;
   const tabs = [];
   const orderDialog = $('orderDialog');
   const detailDialog = $('detailDialog');
+  const cartDialog = $('cartDialog');
   const form = $('billingForm');
   const quantity = $('quantity');
   const submit = $('placeOrder');
@@ -208,6 +242,114 @@ dialog{color:var(--ink);background:#211d20;border:1px solid #ffffff30;padding:0;
     const stored = JSON.parse(localStorage.getItem('scent-archive-saved-v1') || '[]');
     if (Array.isArray(stored)) saved = new Set(stored.filter(id => Number.isInteger(id) && id >= 0 && id < products.length));
   } catch { /* Saving still works in memory. */ }
+
+  try {
+    const stored = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+    if (Array.isArray(stored)) {
+      const entries = new Map();
+      stored.slice(0, 60).forEach(item => {
+        if (!item || !Number.isInteger(item.index) || item.index < 0 || item.index >= products.length || !SIZES.includes(item.ml) || !Number.isInteger(item.qty) || item.qty < 1 || item.qty > 99) return;
+        const key = item.index + '-' + item.ml;
+        const previous = entries.get(key);
+        entries.set(key, {index:item.index, ml:item.ml, qty:Math.min(99, item.qty + (previous?.qty || 0))});
+      });
+      cart = [...entries.values()];
+    }
+  } catch { /* Cart still works in memory if browser storage is unavailable. */ }
+
+  const cartTotal = () => cart.reduce((sum, item) => sum + priceFor(item.index, item.ml) * item.qty, 0);
+  const cartUnits = () => cart.reduce((sum, item) => sum + item.qty, 0);
+  const cartLines = () => cart.map((item, i) => {
+    const p = products[item.index];
+    return `${i + 1}. ${p.brand} — ${p.name} | ${item.ml} ml | Quantity: ${item.qty} | Estimated unit: ${money(priceFor(item.index, item.ml))} | Estimated line total: ${money(priceFor(item.index, item.ml) * item.qty)}`;
+  });
+
+  function persistCart() {
+    try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch { /* No customer data is stored. */ }
+    renderCart();
+  }
+
+  function addToCart(index) {
+    const ml = selectedSizes[index];
+    const item = cart.find(entry => entry.index === index && entry.ml === ml);
+    if (item?.qty >= 99) { notify('Maximum 99 units per size in your cart'); return; }
+    if (item) item.qty++; else cart.push({index, ml, qty:1});
+    persistCart();
+    const message = products[index].name + ' · ' + ml + ' ml added to your cart';
+    if (detailDialog.open) detailDialog.close();
+    notify(message);
+  }
+
+  function renderCart() {
+    const units = cartUnits();
+    $('cartCount').textContent = units;
+    $('openCart').setAttribute('aria-label', `Open cart, ${units} ${units === 1 ? 'item' : 'items'}`);
+    $('cartEmpty').hidden = cart.length > 0;
+    $('cartContents').hidden = cart.length === 0;
+    $('cartSubtotal').textContent = money(cartTotal());
+    $('cartItems').replaceChildren();
+    cart.forEach((item, index) => {
+      const p = products[item.index];
+      const row = document.createElement('article');
+      row.className = 'cart-item';
+      row.innerHTML = '<img width="62" height="72" alt=""><div class="cart-item-copy"><h3></h3><p class="cart-item-meta"></p><div class="cart-item-tools"><div class="quantity"><button type="button" data-step="-1">−</button><span class="cart-line-quantity"></span><button type="button" data-step="1">+</button></div><button class="cart-remove" type="button">Remove</button></div></div><strong class="cart-line-total"></strong>';
+      row.querySelector('img').src = p.image;
+      row.querySelector('h3').textContent = p.brand + ' — ' + p.name;
+      row.querySelector('.cart-item-meta').textContent = item.ml + ' ml · ' + money(priceFor(item.index, item.ml)) + ' each (est.)';
+      row.querySelector('.cart-line-quantity').textContent = item.qty;
+      row.querySelector('.cart-line-total').textContent = money(priceFor(item.index, item.ml) * item.qty);
+      row.querySelectorAll('[data-step]').forEach(button => {
+        const step = Number(button.dataset.step);
+        button.setAttribute('aria-label', (step > 0 ? 'Increase' : 'Decrease') + ' quantity of ' + p.name + ' ' + item.ml + ' ml');
+        button.disabled = step < 0 ? item.qty <= 1 : item.qty >= 99;
+        button.addEventListener('click', () => {
+          item.qty = Math.max(1, Math.min(99, item.qty + step));
+          persistCart();
+          const nextRow = $('cartItems').children[index];
+          const next = nextRow?.querySelector(`[data-step="${step}"]`);
+          (next?.disabled ? nextRow.querySelector('.cart-remove') : next)?.focus({preventScroll:true});
+          $('cartAnnouncement').textContent = 'Quantity updated. Estimated cart subtotal ' + money(cartTotal());
+        });
+      });
+      const remove = row.querySelector('.cart-remove');
+      remove.setAttribute('aria-label', 'Remove ' + p.name + ' ' + item.ml + ' ml from cart');
+      remove.addEventListener('click', () => {
+        cart.splice(index, 1); persistCart();
+        const next = $('cartItems').children[Math.min(index, cart.length - 1)]?.querySelector('.cart-remove');
+        (next || $('continueShopping')).focus({preventScroll:true});
+        $('cartAnnouncement').textContent = p.name + ' removed. Estimated cart subtotal ' + money(cartTotal());
+      });
+      $('cartItems').append(row);
+    });
+  }
+
+  function openCart() { renderCart(); openDialog(cartDialog); }
+
+  function openCartCheckout() {
+    if (!cart.length) return;
+    checkoutMode = 'cart';
+    configureCheckout();
+    updateOrder();
+    $('orderStatus').textContent = '';
+    openDialog(orderDialog);
+  }
+
+  function configureCheckout() {
+    const isCart = checkoutMode === 'cart';
+    $('singleOrderSummary').hidden = isCart;
+    $('orderSizes').closest('.size-selector').hidden = isCart;
+    quantity.disabled = isCart;
+    $('cartItemsField').disabled = !isCart;
+    $('cartUnitsField').disabled = !isCart;
+    $('cartCheckoutSummary').hidden = !isCart;
+    if (isCart) {
+      const heading = document.createElement('strong');
+      heading.textContent = `Your cart · ${cartUnits()} units across ${cart.length} selections`;
+      const list = document.createElement('ul');
+      cartLines().forEach(line => { const li = document.createElement('li'); li.textContent = line; list.append(li); });
+      $('cartCheckoutSummary').replaceChildren(heading, list);
+    }
+  }
 
   function notify(message) {
     clearTimeout(toastTimer);
@@ -284,6 +426,7 @@ dialog{color:var(--ink);background:#211d20;border:1px solid #ffffff30;padding:0;
     if (!document.activeElement?.closest('dialog')) lastFocus = document.activeElement;
     if (detailDialog.open) detailDialog.close();
     if (orderDialog.open) orderDialog.close();
+    if (cartDialog.open) cartDialog.close();
     $('toast').hidden = true;
     dialog.showModal();
   }
@@ -336,6 +479,17 @@ dialog{color:var(--ink);background:#211d20;border:1px solid #ffffff30;padding:0;
   }
 
   function updateOrder() {
+    if (checkoutMode === 'cart') {
+      $('orderSubtotal').textContent = money(cartTotal());
+      $('orderProductField').value = 'Cart order — ' + cart.length + ' selections';
+      $('orderUnitField').value = 'See individual cart items (estimated)';
+      $('orderSizeField').value = 'See individual cart items';
+      $('cartItemsField').value = cartLines().join('\n');
+      $('cartUnitsField').value = cartUnits();
+      $('orderSubtotalField').value = money(cartTotal());
+      $('orderSubject').value = 'New cart order — lamordecants — ' + cartUnits() + ' units';
+      return;
+    }
     const p = products[orderIndex];
     const count = Number(quantity.value);
     const valid = Number.isInteger(count) && count >= 1 && count <= 99;
@@ -351,6 +505,8 @@ dialog{color:var(--ink);background:#211d20;border:1px solid #ffffff30;padding:0;
   }
 
   function openOrder(index) {
+    checkoutMode = 'single';
+    configureCheckout();
     orderIndex = index;
     const p = products[index];
     $('orderProduct').textContent = p.brand + ' — ' + p.name;
@@ -404,7 +560,7 @@ dialog{color:var(--ink);background:#211d20;border:1px solid #ffffff30;padding:0;
     const card = document.createElement('article');
     card.className = 'product-card';
     // The markup is constant. Product content is assigned through textContent.
-    card.innerHTML = `<button class="card-image-button" type="button"><img loading="lazy" decoding="async" width="400" height="448" alt=""></button><button class="card-save" type="button" aria-pressed="false">${heart}</button><p class="card-brand"></p><h3 class="card-title"><button type="button"></button></h3><div class="size-options card-sizes" role="group"></div><div class="card-bottom"><span><span class="card-price-label">EST. PRICE</span><span class="card-price"></span></span><button class="card-order" type="button">ORDER ↗</button></div>`;
+    card.innerHTML = `<button class="card-image-button" type="button"><img loading="lazy" decoding="async" width="400" height="448" alt=""></button><button class="card-save" type="button" aria-pressed="false">${heart}</button><p class="card-brand"></p><h3 class="card-title"><button type="button"></button></h3><div class="size-options card-sizes" role="group"></div><div class="card-bottom"><span><span class="card-price-label">EST. PRICE</span><span class="card-price"></span></span><button class="card-order" type="button">ADD +</button></div>`;
     const imageButton = card.querySelector('.card-image-button');
     imageButton.setAttribute('aria-label', 'Discover ' + p.brand + ' ' + p.name);
     card.querySelector('img').src = p.image;
@@ -418,8 +574,8 @@ dialog{color:var(--ink);background:#211d20;border:1px solid #ffffff30;padding:0;
     card.querySelector('.card-title button').addEventListener('click', () => openDetails(i));
     card.querySelector('.card-save').addEventListener('click', () => toggleSave(i));
     const order = card.querySelector('.card-order');
-    order.setAttribute('aria-label', 'Order ' + p.brand + ' ' + p.name);
-    order.addEventListener('click', () => openOrder(i));
+    order.setAttribute('aria-label', 'Add to cart ' + p.brand + ' ' + p.name);
+    order.addEventListener('click', () => addToCart(i));
     $('productGrid').append(card);
     cards.push(card);
   });
@@ -429,8 +585,12 @@ dialog{color:var(--ink);background:#211d20;border:1px solid #ffffff30;padding:0;
   $('previous').addEventListener('click', () => showProduct(active - 1));
   $('next').addEventListener('click', () => showProduct(active + 1));
   $('heroDiscover').addEventListener('click', () => openDetails(active));
-  $('heroOrder').addEventListener('click', () => openOrder(active));
-  $('detailOrder').addEventListener('click', () => openOrder(detailIndex));
+  $('heroOrder').addEventListener('click', () => addToCart(active));
+  $('detailOrder').addEventListener('click', () => addToCart(detailIndex));
+  $('detailBuyNow').addEventListener('click', () => openOrder(detailIndex));
+  $('openCart').addEventListener('click', openCart);
+  $('continueShopping').addEventListener('click', () => cartDialog.close());
+  $('checkoutCart').addEventListener('click', openCartCheckout);
   $('detailView').addEventListener('click', () => {
     lastFocus = $('heroDiscover');
     detailDialog.close(); showProduct(detailIndex);
@@ -446,7 +606,7 @@ dialog{color:var(--ink);background:#211d20;border:1px solid #ffffff30;padding:0;
   $('quantityMinus').addEventListener('click', () => { quantity.stepDown(); updateOrder(); });
   $('quantityPlus').addEventListener('click', () => { quantity.stepUp(); updateOrder(); });
 
-  for (const dialog of [detailDialog, orderDialog]) {
+  for (const dialog of [detailDialog, orderDialog, cartDialog]) {
     dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
     dialog.addEventListener('keydown', event => {
       if (event.key !== 'Tab') return;
@@ -491,6 +651,7 @@ dialog{color:var(--ink);background:#211d20;border:1px solid #ffffff30;padding:0;
 
   // User-initiated WhatsApp backup: opens a draft, never sends automatically.
   $('whatsappOrder').addEventListener('click', event => {
+    if (checkoutMode === 'cart' && !cart.length) { event.preventDefault(); $('orderStatus').textContent = 'Your cart is empty. Add a fragrance before checking out.'; return; }
     if (!form.reportValidity()) { event.preventDefault(); return; }
     if (!navigator.onLine) {
       event.preventDefault();
@@ -504,11 +665,17 @@ dialog{color:var(--ink);background:#211d20;border:1px solid #ffffff30;padding:0;
     const count = Number(quantity.value);
     const lines = [
       'Hello lamordecants! I would like to request an order.', '',
-      'Fragrance: ' + p.brand + ' — ' + p.name,
-      'Decant size: ' + selectedSizes[orderIndex] + ' ml',
-      'Quantity: ' + count,
-      'Estimated unit price: ' + money(unitPrice(orderIndex)),
-      'Estimated product subtotal: ' + money(unitPrice(orderIndex) * count), '',
+      ...(checkoutMode === 'cart' ? [
+        'CART ORDER', ...cartLines(),
+        'Total units: ' + cartUnits(),
+        'Estimated product subtotal: ' + money(cartTotal()), ''
+      ] : [
+        'Fragrance: ' + p.brand + ' — ' + p.name,
+        'Decant size: ' + selectedSizes[orderIndex] + ' ml',
+        'Quantity: ' + count,
+        'Estimated unit price: ' + money(unitPrice(orderIndex)),
+        'Estimated product subtotal: ' + money(unitPrice(orderIndex) * count), ''
+      ]),
       'Name: ' + value('name'),
       'Phone: ' + value('phone'),
       ...(value('email') ? ['Email: ' + value('email')] : []),
@@ -528,6 +695,7 @@ dialog{color:var(--ink);background:#211d20;border:1px solid #ffffff30;padding:0;
 
   form.addEventListener('submit', event => {
     if (sending) { event.preventDefault(); return; }
+    if (checkoutMode === 'cart' && !cart.length) { event.preventDefault(); $('orderStatus').textContent = 'Your cart is empty. Add a fragrance before checking out.'; return; }
     if (!form.reportValidity()) { event.preventDefault(); return; }
     if (!/^https?:$/.test(location.protocol)) {
       event.preventDefault();
@@ -561,12 +729,13 @@ dialog{color:var(--ink);background:#211d20;border:1px solid #ffffff30;padding:0;
     $('orderStatus').textContent = '';
   });
 
+  renderCart();
   updateSavedUI();
   applyFilters();
   showProduct(0, false);
   updateOrder();
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a69f72ed9dc5aed9',t:'MTc5NzI3NDgwMA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a69f72ed9dc5aed9',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a69fa7c95e44b1c5',t:'MTc5NzI3Njk2NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a69fa7c95e44b1c5',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
