@@ -227,7 +227,7 @@ dialog{color:var(--ink);background:#211d20;border:1px solid #ffffff30;padding:0;
       </div>
       <div class="totals"><span>Estimated subtotal</span><strong id="orderSubtotal" aria-live="polite"></strong></div>
       <p class="order-fine-print">Prices are temporary estimates based on an assumed 100 ml reference. The store must confirm actual decant prices, delivery charges and final total before payment. Do not enter card numbers, PINs or passwords.</p>
-      <p class="order-fine-print">By placing an order, you agree to send these details through FormSubmit to lamordecants for order processing. You may need to complete an anti-spam check. Fields marked * are required.</p>
+      <p class="order-fine-print">By placing an order, you agree to send these details through FormSubmit to lamordecants for order processing. Fields marked * are required.</p>
       <button class="button-primary form-submit" id="placeOrder" type="submit">PLACE ORDER <span aria-hidden="true">↗</span></button>
       <div class="order-backup">
         <p class="backup-label">Prefer WhatsApp, or having trouble submitting?</p>
@@ -376,6 +376,7 @@ dialog{color:var(--ink);background:#211d20;border:1px solid #ffffff30;padding:0;
   }
 
   function configureCheckout() {
+    if (!sending) { submit.disabled = false; submit.innerHTML = 'PLACE ORDER <span aria-hidden="true">↗</span>'; }
     const isCart = checkoutMode === 'cart';
     $('singleOrderSummary').hidden = isCart;
     $('orderSizes').closest('.size-selector').hidden = isCart;
@@ -759,34 +760,45 @@ dialog{color:var(--ink);background:#211d20;border:1px solid #ffffff30;padding:0;
     $('orderStatus').textContent = 'A WhatsApp message is prepared. Review it and tap Send in WhatsApp. This page has not sent or confirmed an order.';
   });
 
-  form.addEventListener('submit', event => {
-    if (sending) { event.preventDefault(); return; }
-    if (checkoutMode === 'cart' && !cart.length) { event.preventDefault(); $('orderStatus').textContent = 'Your cart is empty. Add a fragrance before checking out.'; return; }
-    if (!form.reportValidity()) { event.preventDefault(); return; }
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (sending) return;
+    if (checkoutMode === 'cart' && !cart.length) { $('orderStatus').textContent = 'Your cart is empty. Add a fragrance before checking out.'; return; }
+    if (!form.reportValidity()) return;
     if (!/^https?:$/.test(location.protocol)) {
-      event.preventDefault();
       $('orderStatus').textContent = 'Direct orders require the live website. Upload index.html to your web host and open its HTTPS address first. No order has been sent.';
       return;
     }
     if (!navigator.onLine) {
-      event.preventDefault(); $('orderStatus').textContent = 'You appear to be offline. Reconnect and try again. No order has been sent.'; return;
+      $('orderStatus').textContent = 'You appear to be offline. Reconnect and try again. No order has been sent.'; return;
     }
     updateOrder();
     const reference = 'LD-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2,6).toUpperCase();
     $('orderReference').value = reference;
     sending = true;
     submit.disabled = true;
-    clearTimeout(submitRecoveryTimer);
-    submitRecoveryTimer = setTimeout(() => {
-      // Recover if an extension or connection problem prevents navigation.
-      sending = false; submit.disabled = false;
+    submit.textContent = 'SENDING…';
+    $('orderStatus').textContent = 'Sending your order…';
+    const wasCart = checkoutMode === 'cart';
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 20000);
+    try {
+      const response = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+        method: 'POST', body: new FormData(form), headers: {Accept: 'application/json'}, signal: controller.signal
+      });
+      const result = await response.json();
+      if (!response.ok || String(result.success) !== 'true') throw new Error(result.message || 'Rejected');
+      if (wasCart) { cart.length = 0; persistCart(); }
+      $('orderStatus').textContent = 'Order request sent. Reference: ' + reference + '. The store will contact you to confirm.';
+      submit.textContent = 'SENT ✓';
+    } catch {
+      $('orderStatus').textContent = 'We could not confirm your order was sent (reference ' + reference + '). Please use the WhatsApp button and mention this reference.';
+      submit.disabled = false;
       submit.innerHTML = 'PLACE ORDER <span aria-hidden="true">↗</span>';
-      $('orderStatus').textContent = 'No submission result was received on this page. Check your connection. Before retrying, make sure you have not already submitted on FormSubmit, to avoid a duplicate order.';
-    }, 30000);
-    submit.textContent = 'CONTINUING…';
-    $('orderStatus').textContent = 'Continuing to FormSubmit for the anti-spam check and submission result. Your order is not yet confirmed.';
-    // Native HTTPS POST retains FormSubmit CAPTCHA and its honest result page.
-    // No client-side success message claims inbox delivery or payment completion.
+    } finally {
+      clearTimeout(timer);
+      sending = false;
+    }
   });
   window.addEventListener('pageshow', () => {
     clearTimeout(submitRecoveryTimer);
