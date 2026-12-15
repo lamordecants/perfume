@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#141315">
+  <meta name="theme-color" content="#faf6f0">
   <meta name="description" content="Explore the fragrance edit by lamordecants. Discover ten distinctive scents, save your favourites and send your order directly from the collection.">
   <title>lamordecants — The Fragrance Edit</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="redesign.css">
+  <link rel="stylesheet" href="light.css">
   <link rel="preload" as="image" href="images/scent-01.webp">
 </head>
 <body>
@@ -28,6 +29,18 @@
   </header>
 
   <main>
+    <section class="categories" id="categories" aria-labelledby="categoriesTitle">
+      <div class="shell">
+        <div class="category-heading"><span class="category-badge">✧ BROWSE</span><h2 id="categoriesTitle">Shop by Category</h2><p>Find a fragrance for every mood and occasion.</p><span class="category-rule" aria-hidden="true"></span></div>
+        <div class="category-grid">
+          <a class="category-card" data-shop-category="men" href="#collection"><img id="categoryMenImage" alt="" width="500" height="380" loading="lazy" decoding="async"><div class="category-card-copy"><span class="category-count" id="categoryMenCount"></span><h3>Men</h3><span class="category-browse">Browse <span aria-hidden="true">↗</span></span></div></a>
+          <a class="category-card" data-shop-category="women" href="#collection"><img id="categoryWomenImage" alt="" width="500" height="380" loading="lazy" decoding="async"><div class="category-card-copy"><span class="category-count" id="categoryWomenCount"></span><h3>Women</h3><span class="category-browse">Browse <span aria-hidden="true">↗</span></span></div></a>
+          <a class="category-card" data-shop-category="unisex" href="#collection"><img id="categoryUnisexImage" alt="" width="500" height="380" loading="lazy" decoding="async"><div class="category-card-copy"><span class="category-count" id="categoryUnisexCount"></span><h3>Unisex</h3><span class="category-browse">Browse <span aria-hidden="true">↗</span></span></div></a>
+        </div>
+        <div class="category-all"><a class="category-all-link" id="viewAllCategories" href="#collection">VIEW ALL FRAGRANCES <span aria-hidden="true">→</span></a></div>
+      </div>
+    </section>
+
     <section class="hero" id="featuredScent" aria-label="Featured fragrance carousel" aria-roledescription="carousel" tabindex="-1">
       <div class="shell">
         <div class="edition"><span class="edition-left">A collection for the senses</span><span class="edition-right">VOL. 01 &nbsp; / &nbsp; TEN DISTINCTIVE SCENTS</span></div>
@@ -60,18 +73,6 @@
         <div class="chapter-footer"><span>Scent is a memory in motion.</span><a href="#collection">Explore the collection <span aria-hidden="true">↓</span></a></div>
       </div>
       <p class="sr-only" id="carouselAnnouncement" aria-live="polite" aria-atomic="true"></p>
-    </section>
-
-    <section class="categories" id="categories" aria-labelledby="categoriesTitle">
-      <div class="shell">
-        <div class="category-heading"><span class="category-badge">✧ BROWSE</span><h2 id="categoriesTitle">Shop by Category</h2><p>Find a fragrance for every mood and occasion.</p><span class="category-rule" aria-hidden="true"></span></div>
-        <div class="category-grid">
-          <a class="category-card" data-shop-category="men" href="#collection"><img id="categoryMenImage" alt="" width="500" height="380" loading="lazy" decoding="async"><div class="category-card-copy"><span class="category-count" id="categoryMenCount"></span><h3>Men</h3><span class="category-browse">Browse <span aria-hidden="true">↗</span></span></div></a>
-          <a class="category-card" data-shop-category="women" href="#collection"><img id="categoryWomenImage" alt="" width="500" height="380" loading="lazy" decoding="async"><div class="category-card-copy"><span class="category-count" id="categoryWomenCount"></span><h3>Women</h3><span class="category-browse">Browse <span aria-hidden="true">↗</span></span></div></a>
-          <a class="category-card" data-shop-category="unisex" href="#collection"><img id="categoryUnisexImage" alt="" width="500" height="380" loading="lazy" decoding="async"><div class="category-card-copy"><span class="category-count" id="categoryUnisexCount"></span><h3>Unisex</h3><span class="category-browse">Browse <span aria-hidden="true">↗</span></span></div></a>
-        </div>
-        <div class="category-all"><a class="category-all-link" id="viewAllCategories" href="#collection">VIEW ALL FRAGRANCES <span aria-hidden="true">→</span></a></div>
-      </div>
     </section>
 
     <section class="collection" id="collection" aria-labelledby="collectionTitle">

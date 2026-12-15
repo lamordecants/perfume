@@ -1,0 +1,20 @@
+/* Light theme. Loaded last so it overrides the dark colours. */
+:root{color-scheme:light;--bg:#faf6f0;--panel:#fff;--ink:#241d20;--muted:#6b5f5c;--line:#2a1f2424;--accent-raw:#efc5ca;--accent:color-mix(in srgb,var(--accent-raw) 45%,#2b1c21)}
+.site-header{background:#faf6f0ee}
+.hero-tagline{color:#5a4d4a}
+.chapter-footer,.section-top h2 em{color:#7d6f6b}
+.collection{background:#f3ece3}
+.button-primary{color:#fff}
+.filter[aria-pressed=true]{color:#fff}
+.card-price,.cart-line-total{color:#8a5a0c}
+.size-option{color:#4f4441;border-color:#2a1f2433}
+.size-option[aria-pressed=true]{color:#211b15}
+.pricing-note{color:#6f5a38}
+dialog{background:#fffaf3;border-color:#2a1f2430;box-shadow:0 30px 90px #2a1f2440}
+dialog::backdrop{background:#2a1f2499}
+.field input,.field textarea{background:#fff;border-color:#2a1f2433}
+.field input:hover,.field textarea:hover{border-color:#2a1f2480}
+.toast{background:#241d20;color:#faf0e9}
+.button-whatsapp{color:#17613c;border-color:#2f9e66;background:#2f9e6612}
+.round-button:hover{background:#2a1f2412}
+.cart-bar{background:#241d20;color:#faf6f0}

@@ -203,7 +203,7 @@
   function showProduct(index, announce = true) {
     active = (index + products.length) % products.length;
     const p = products[active];
-    document.documentElement.style.setProperty('--accent', p.accent);
+    document.documentElement.style.setProperty('--accent-raw', p.accent);
     $('heroBrand').textContent = p.brand;
     $('heroTitle').textContent = p.name;
     $('heroTagline').textContent = p.tagline;
