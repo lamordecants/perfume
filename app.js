@@ -679,7 +679,10 @@
           ]),
           `Name: ${val('name')}`,
           `Phone: ${val('phone')}`,
+          ...(val('email') ? [`Email: ${val('email')}`] : []),
           `Address: ${val('address')}, ${val('city')}, ${val('country')}`,
+          ...(val('postal') ? [`Postal code: ${val('postal')}`] : []),
+          'Prices are estimates; please confirm the final total and delivery charges.',
           ...(val('notes') ? [`Notes: ${val('notes')}`] : [])
         ];
         e.currentTarget.href = 'https://wa.me/8801743599248?text=' + encodeURIComponent(lines.join('\n'));
@@ -688,6 +691,11 @@
 
       form.addEventListener('submit', e => {
         if (sending) { e.preventDefault(); return; }
+        if (checkoutMode === 'cart' && !cart.length) {
+          e.preventDefault();
+          $('orderStatus').textContent = 'Your cart is empty.';
+          return;
+        }
         if (!form.reportValidity()) { e.preventDefault(); return; }
         if (!/^https?:$/.test(location.protocol)) {
           e.preventDefault();
@@ -699,6 +707,13 @@
         sending = true;
         submit.disabled = true;
         submit.textContent = 'CONTINUING…';
+      });
+
+      // Browsers may restore this page from their back/forward cache after checkout.
+      window.addEventListener('pageshow', () => {
+        sending = false;
+        submit.disabled = false;
+        submit.innerHTML = 'PLACE ORDER <span aria-hidden="true">↗</span>';
       });
 
       function sortProducts() {
