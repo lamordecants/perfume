@@ -3,157 +3,428 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#faf6f0">
+  <meta name="theme-color" content="#F2E8DA">
   <meta name="description" content="Explore the fragrance edit by lamordecants. Discover ten distinctive scents, save your favourites and send your order directly from the collection.">
   <title>lamordecants — The Fragrance Edit</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="redesign.css">
-  <link rel="stylesheet" href="light.css">
-  <link rel="preload" as="image" href="images/scent-01.webp">
 </head>
 <body>
   <a class="skip-link" href="#featuredScent">Skip to fragrances</a>
-  <header class="site-header">
-    <div class="shell header-inner">
-      <a class="identity" href="#" aria-label="lamordecants home">
-        <span class="monogram" aria-hidden="true">ld</span>
-        <span><span class="wordmark">lamordecants</span><span class="byline">THE FRAGRANCE EDIT</span></span>
-      </a>
-      <nav class="header-nav" aria-label="Main navigation">
-        <a class="collection-link" id="collectionLink" href="#collection">The collection <span aria-hidden="true">↙</span></a>
-        <a class="saved-link" id="savedLink" href="#collection"><span class="saved-label">Saved</span><span class="saved-count" id="savedCount">0</span></a>
-        <button class="cart-link" id="openCart" type="button" aria-label="Open cart, 0 items">CART <span class="saved-count" id="cartCount">0</span></button>
-        <a class="contact" href="tel:+8801743599248" aria-label="Contact lamordecants by phone">CONTACT <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+
+  <!-- PINNED EDITORIAL HEADER -->
+  <header class="site-header" id="siteHeader">
+    <div class="nav-inner">
+      <nav class="nav-left" aria-label="Primary sections">
+        <a href="#featuredScent">Featured</a>
+        <a href="#categories">Categories</a>
+        <a href="#collection" id="collectionLink">Collection</a>
+        <a href="#processSection">Process</a>
       </nav>
+
+      <a class="nav-logo" href="#" aria-label="lamordecants home">
+        <span class="wordmark">LAMORDECANTS</span>
+        <span class="byline">THE FRAGRANCE EDIT</span>
+      </a>
+
+      <div class="nav-right">
+        <a href="#collection" id="savedLink">Saved <span class="nav-badge" id="savedCount">0</span></a>
+        <a href="tel:+8801743599248">Contact</a>
+      </div>
+
+      <div class="nav-icons">
+        <a class="nav-icon-btn" href="#collection" id="navSearchBtn" aria-label="Search collection">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="6.5"/>
+            <line x1="15.5" y1="15.5" x2="21" y2="21"/>
+          </svg>
+        </a>
+        <button class="nav-icon-btn" id="openCart" type="button" aria-label="Open cart, 0 items">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 8h14l-1 13H6z"/>
+            <path d="M9 8V6a3 3 0 016 0v2"/>
+          </svg>
+          <span class="nav-bag-dot" id="cartCount">0</span>
+        </button>
+      </div>
+
+      <span class="nav-rule-left" aria-hidden="true"></span>
+      <span class="nav-rule-right" aria-hidden="true"></span>
     </div>
   </header>
 
   <main>
-    <section class="categories" id="categories" aria-labelledby="categoriesTitle">
-      <div class="shell">
-        <div class="category-heading"><span class="category-badge">✧ BROWSE</span><h2 id="categoriesTitle">Shop by Category</h2><p>Find a fragrance for every mood and occasion.</p><span class="category-rule" aria-hidden="true"></span></div>
-        <div class="category-grid">
-          <a class="category-card" data-shop-category="men" href="#collection"><img id="categoryMenImage" alt="" width="500" height="380" loading="lazy" decoding="async"><div class="category-card-copy"><span class="category-count" id="categoryMenCount"></span><h3>Men</h3><span class="category-browse">Browse <span aria-hidden="true">↗</span></span></div></a>
-          <a class="category-card" data-shop-category="women" href="#collection"><img id="categoryWomenImage" alt="" width="500" height="380" loading="lazy" decoding="async"><div class="category-card-copy"><span class="category-count" id="categoryWomenCount"></span><h3>Women</h3><span class="category-browse">Browse <span aria-hidden="true">↗</span></span></div></a>
-          <a class="category-card" data-shop-category="unisex" href="#collection"><img id="categoryUnisexImage" alt="" width="500" height="380" loading="lazy" decoding="async"><div class="category-card-copy"><span class="category-count" id="categoryUnisexCount"></span><h3>Unisex</h3><span class="category-browse">Browse <span aria-hidden="true">↗</span></span></div></a>
-        </div>
-        <div class="category-all"><a class="category-all-link" id="viewAllCategories" href="#collection">VIEW ALL FRAGRANCES <span aria-hidden="true">→</span></a></div>
-      </div>
-    </section>
-
+    <!-- SECTION 1: FEATURED FRAGRANCE SHOWCASE (CREAM) -->
     <section class="hero" id="featuredScent" aria-label="Featured fragrance carousel" aria-roledescription="carousel" tabindex="-1">
       <div class="shell">
-        <div class="edition"><span class="edition-left">A collection for the senses</span><span class="edition-right">VOL. 01 &nbsp; / &nbsp; TEN DISTINCTIVE SCENTS</span></div>
-        <div class="hero-layout">
-          <div class="hero-copy" id="heroCopy">
-            <p class="eyebrow" id="heroBrand">LATTAFA</p>
-            <h1 id="heroTitle">YARA</h1>
-            <p class="hero-tagline" id="heroTagline">A softer kind of statement.</p>
-            <p class="hero-description" id="heroDescription">Soft pink vanilla, tropical fruit and orchid in a dreamy bottle.</p>
-            <ul class="notes" id="heroNotes" aria-label="Scent character"><li>Sweet</li><li>Creamy</li><li>Floral</li></ul>
-            <div class="size-selector"><p class="size-label">CHOOSE YOUR DECANT SIZE</p><div class="size-options" id="heroSizes" role="group" aria-label="Featured fragrance size"></div></div>
-            <div class="price-row"><span class="hero-price" id="heroPrice">BDT 116</span><span class="price-caption"><span id="heroSizeLabel">Estimated · 2 ml</span><br>Final price confirmed by store</span></div>
-            <div class="hero-actions"><button class="button-primary" id="heroOrder" type="button">ADD TO CART <span aria-hidden="true">↗</span></button><button class="text-button" id="heroDiscover" type="button">Explore the scent <span aria-hidden="true">+</span></button></div>
-          </div>
-          <div class="hero-visual">
-            <div class="image-frame" id="imageFrame">
-              <img class="hero-image" id="heroImage" src="images/scent-01.webp" alt="Lattafa Yara fragrance" width="840" height="840" fetchpriority="high" decoding="async">
-              <span class="photo-label">THE FRAGRANCE EDIT</span>
+        <div class="edition-strip reveal-item">
+          <span class="edition-left">A collection for the senses</span>
+          <span>VOL. 01 &nbsp; / &nbsp; TEN DISTINCTIVE SCENTS</span>
+        </div>
+
+        <div class="hero-grid">
+          <!-- Left Visual Stage -->
+          <div class="hero-visual reveal-item">
+            <div class="bottle-stage" id="imageFrame">
+              <img class="hero-image" id="heroImage" src="images/lattafa-yara.webp" alt="Lattafa Yara fragrance" width="840" height="880" fetchpriority="high">
+              <span class="photo-badge">THE FRAGRANCE EDIT</span>
               <span class="photo-number" id="photoNumber" aria-hidden="true">01</span>
               <button class="save-hero" id="heroSave" type="button" aria-label="Save Yara" aria-pressed="false"></button>
             </div>
-            <div class="image-caption"><span id="captionName">LATTAFA / YARA</span><span>A scent. A feeling. A memory.</span></div>
+            <div class="image-caption">
+              <span id="captionName">LATTAFA / YARA</span>
+              <span>A SCENT. A FEELING. A MEMORY.</span>
+            </div>
+          </div>
+
+          <!-- Right Editorial Copy -->
+          <div class="hero-copy" id="heroCopy">
+            <p class="eyebrow reveal-item" id="heroBrand">LATTAFA</p>
+            <h1 class="reveal-item" id="heroTitle">YARA</h1>
+            <p class="hero-tagline reveal-item" id="heroTagline">A softer kind of statement.</p>
+            <p class="hero-description reveal-item" id="heroDescription">Soft pink vanilla, tropical fruit and orchid in a dreamy bottle.</p>
+            <ul class="notes reveal-item" id="heroNotes" aria-label="Scent character">
+              <li>Sweet</li>
+              <li>Creamy</li>
+              <li>Floral</li>
+            </ul>
+            <div class="size-selector reveal-item">
+              <p class="size-label">CHOOSE YOUR DECANT SIZE</p>
+              <div class="size-options" id="heroSizes" role="group" aria-label="Featured fragrance size"></div>
+            </div>
+            <div class="price-row reveal-item">
+              <span class="hero-price" id="heroPrice">BDT 116</span>
+              <span class="price-caption"><span id="heroSizeLabel">Estimated · 2 ml</span><br>Final price confirmed by store</span>
+            </div>
+            <div class="hero-actions reveal-item">
+              <button class="pill-btn pill-btn--filled" id="heroOrder" type="button">ADD TO CART <span aria-hidden="true">↗</span></button>
+              <button class="text-link-editorial" id="heroDiscover" type="button">Explore the scent <span aria-hidden="true">+</span></button>
+            </div>
           </div>
         </div>
-        <div class="selector">
-          <div class="selector-title">Find your signature<span>Explore the complete edit</span></div>
+
+        <!-- Thumbnail & Chevron Controls -->
+        <div class="selector-bar reveal-item">
+          <div class="selector-title">
+            Find your signature
+            <span>Explore the complete edit</span>
+          </div>
           <div class="scent-tabs" id="scentTabs" role="group" aria-label="Choose a fragrance"></div>
-          <div class="carousel-controls"><span class="position-count"><strong id="current">01</strong> &nbsp;/&nbsp; 10</span><button class="round-button" id="previous" type="button" aria-label="Previous fragrance">←</button><button class="round-button" id="next" type="button" aria-label="Next fragrance">→</button></div>
+          <div class="carousel-controls">
+            <span class="position-count"><strong id="current">01</strong> / 10</span>
+            <button class="chev-btn" id="previous" type="button" aria-label="Previous fragrance">
+              <svg viewBox="0 0 16 34" aria-hidden="true"><path d="M14 2L2 17l12 15"/></svg>
+            </button>
+            <button class="chev-btn" id="next" type="button" aria-label="Next fragrance">
+              <svg viewBox="0 0 16 34" aria-hidden="true"><path d="M2 2l12 15L2 32"/></svg>
+            </button>
+          </div>
         </div>
-        <div class="chapter-footer"><span>Scent is a memory in motion.</span><a href="#collection">Explore the collection <span aria-hidden="true">↓</span></a></div>
       </div>
       <p class="sr-only" id="carouselAnnouncement" aria-live="polite" aria-atomic="true"></p>
     </section>
 
-    <section class="collection" id="collection" aria-labelledby="collectionTitle">
+    <!-- SECTION 2: SHOP BY CATEGORY (DEEP CHERRY RED #8E2A2C) -->
+    <section class="categories" id="categories" aria-labelledby="categoriesTitle">
       <div class="shell">
-        <div class="section-top"><div><p class="section-kicker">Considered scents. Distinct personalities.</p><h2 id="collectionTitle">The complete <em>edit.</em></h2></div><p class="section-caption">Follow a note. Find a feeling.<br>Your next signature starts here.</p></div>
-        <div class="collection-toolbar">
-          <div class="filters" role="group" aria-label="Filter collection"><button class="filter" type="button" data-filter="all" aria-pressed="true">All fragrances · 10</button><button class="filter" type="button" data-filter="saved" aria-pressed="false">Your saved edit · <span id="savedFilterCount">0</span></button></div>
-          <div class="search"><label class="sr-only" for="search">Search by fragrance, brand or scent note</label><input id="search" type="search" placeholder="Search a scent, brand or note" autocomplete="off" maxlength="100"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></div>
+        <div class="category-heading">
+          <span class="category-badge">✧ CURATED FAMILIES</span>
+          <h2 id="categoriesTitle">SHOP BY CATEGORY</h2>
+          <p>Find a fragrance for every mood, season, and quiet occasion.</p>
         </div>
-        
-        <div class="category-filters" role="group" aria-label="Filter by fragrance category"><button class="filter" type="button" data-category-filter="all" aria-pressed="true">All categories</button><button class="filter" type="button" data-category-filter="men" aria-pressed="false">Men</button><button class="filter" type="button" data-category-filter="women" aria-pressed="false">Women</button><button class="filter" type="button" data-category-filter="unisex" aria-pressed="false">Unisex</button></div>
-        <label class="sort">Sort by <select id="sort"><option value="0">Featured</option><option value="1">Price: low to high</option><option value="2">Price: high to low</option><option value="3">Name: A to Z</option></select></label>
-        <p class="result-count" id="resultCount" role="status" aria-live="polite">10 fragrances in the collection</p>
-        <div class="product-grid" id="productGrid"></div>
-        <div class="empty-state" id="emptyState" hidden><p id="emptyTitle">No scents found.</p><div id="emptyDescription">Try a different name, brand or scent note.</div><button id="resetFilters" type="button">Explore all fragrances</button></div>
+
+        <div class="category-grid">
+          <a class="category-card" data-shop-category="men" href="#collection">
+            <img id="categoryMenImage" src="images/lattafa-asad-bourbon.webp" alt="Men's fragrance edit" width="600" height="500" loading="lazy">
+            <div class="category-card-copy">
+              <span class="category-count" id="categoryMenCount"></span>
+              <h3>Men</h3>
+              <span class="category-browse">Browse Edit <span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
+
+          <a class="category-card" data-shop-category="women" href="#collection">
+            <img id="categoryWomenImage" src="images/lattafa-yara.webp" alt="Women's fragrance edit" width="600" height="500" loading="lazy">
+            <div class="category-card-copy">
+              <span class="category-count" id="categoryWomenCount"></span>
+              <h3>Women</h3>
+              <span class="category-browse">Browse Edit <span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
+
+          <a class="category-card" data-shop-category="unisex" href="#collection">
+            <img id="categoryUnisexImage" src="images/rayhaan-kiss.webp" alt="Unisex fragrance edit" width="600" height="500" loading="lazy">
+            <div class="category-card-copy">
+              <span class="category-count" id="categoryUnisexCount"></span>
+              <h3>Unisex</h3>
+              <span class="category-browse">Browse Edit <span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
+        </div>
+
+        <div class="category-all">
+          <a class="pill-btn pill-btn--light" id="viewAllCategories" href="#collection">VIEW ALL FRAGRANCES <span aria-hidden="true">→</span></a>
+        </div>
       </div>
     </section>
 
-    <section class="process" aria-label="How ordering works"><div class="shell process-inner">
-      <div class="process-item"><span class="process-number" aria-hidden="true">01</span><div><h3>Find your fragrance</h3><p>Explore the edit and save the scents that speak to you.</p></div></div>
-      <div class="process-item"><span class="process-number" aria-hidden="true">02</span><div><h3>Place your order online</h3><p>Share your contact and delivery details. No email app needed.</p></div></div>
-      <div class="process-item"><span class="process-number" aria-hidden="true">03</span><div><h3>We confirm the details</h3><p>Availability, delivery and payment are confirmed by the store.</p></div></div>
-    </div></section>
+    <!-- SECTION 3: THE COMPLETE EDIT (WARM CREAM2 #F8F1E7) -->
+    <section class="collection" id="collection" aria-labelledby="collectionTitle">
+      <div class="shell">
+        <div class="section-top">
+          <div>
+            <p class="section-kicker">Considered scents. Distinct personalities.</p>
+            <h2 id="collectionTitle">THE COMPLETE EDIT</h2>
+          </div>
+          <p class="section-caption">Follow a note. Find a feeling. Your next signature starts here.</p>
+        </div>
+
+        <div class="collection-toolbar">
+          <div class="filters" role="group" aria-label="Filter collection">
+            <button class="filter" type="button" data-filter="all" aria-pressed="true">All fragrances · 10</button>
+            <button class="filter" type="button" data-filter="saved" aria-pressed="false">Your saved edit · <span id="savedFilterCount">0</span></button>
+          </div>
+
+          <div class="toolbar-right">
+            <div class="search">
+              <label class="sr-only" for="search">Search by fragrance, brand or scent note</label>
+              <input id="search" type="search" placeholder="Search scent, brand or note" autocomplete="off" maxlength="100">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <circle cx="10.5" cy="10.5" r="6.5"/>
+                <path d="m16 16 5 5"/>
+              </svg>
+            </div>
+
+            <label class="sort">Sort
+              <select id="sort">
+                <option value="0">Featured</option>
+                <option value="1">Price: low to high</option>
+                <option value="2">Price: high to low</option>
+                <option value="3">Name: A to Z</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="category-filters" role="group" aria-label="Filter by fragrance category">
+          <button class="filter" type="button" data-category-filter="all" aria-pressed="true">All categories</button>
+          <button class="filter" type="button" data-category-filter="men" aria-pressed="false">Men</button>
+          <button class="filter" type="button" data-category-filter="women" aria-pressed="false">Women</button>
+          <button class="filter" type="button" data-category-filter="unisex" aria-pressed="false">Unisex</button>
+        </div>
+
+        <p class="result-count" id="resultCount" role="status" aria-live="polite">10 fragrances in the collection</p>
+
+        <div class="product-grid" id="productGrid"></div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <p id="emptyTitle">No scents found.</p>
+          <div id="emptyDescription">Try a different name, brand or scent note.</div>
+          <button id="resetFilters" type="button">Explore all fragrances</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: HOW ORDERING WORKS (DARK COCOA #1A0807) -->
+    <section class="process" id="processSection" aria-label="How ordering works">
+      <div class="shell">
+        <div class="process-header">
+          <span>BESPOKE DECANT SERVICE</span>
+          <h2>CRAFTED TO BE EXPERIENCED</h2>
+        </div>
+
+        <div class="process-inner">
+          <div class="process-item">
+            <span class="process-number" aria-hidden="true">01</span>
+            <div>
+              <h3>Find your fragrance</h3>
+              <p>Explore the edit, compare decant sizes from 2ml to 30ml, and save the scents that speak to you.</p>
+            </div>
+          </div>
+
+          <div class="process-item">
+            <span class="process-number" aria-hidden="true">02</span>
+            <div>
+              <h3>Place your order online</h3>
+              <p>Share your contact and delivery details directly or via WhatsApp. No upfront payment required.</p>
+            </div>
+          </div>
+
+          <div class="process-item">
+            <span class="process-number" aria-hidden="true">03</span>
+            <div>
+              <h3>We confirm the details</h3>
+              <p>Availability, fresh decant preparation, delivery charges and payment are confirmed by the store.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer class="site-footer"><div class="shell footer-inner"><div><span class="footer-brand">lamordecants</span><p class="footer-note">The fragrance edit by lamordecants. Prices in Bangladeshi taka.</p></div><div class="footer-links"><a href="tel:+8801743599248">Contact</a><a href="mailto:lamordecants@gmail.com" aria-label="Send email to lamordecants@gmail.com" title="lamordecants@gmail.com">Send email</a><a href="#">Back to top ↑</a></div></div></footer>
-
-  <dialog id="detailDialog" aria-labelledby="detailTitle" aria-describedby="detailDescription"><div class="dialog-inner">
-    <button class="dialog-close" data-close type="button" aria-label="Close fragrance details">×</button>
-    <p class="dialog-kicker" id="detailBrand"></p><h2 class="dialog-title" id="detailTitle" tabindex="-1" autofocus></h2>
-    <img class="detail-image" id="detailImage" alt="" width="500" height="240" decoding="async">
-    <p class="dialog-description" id="detailDescription"></p><ul class="notes" id="detailNotes" aria-label="Scent character"></ul>
-    <div class="size-selector"><p class="size-label">CHOOSE YOUR DECANT SIZE</p><div class="size-options" id="detailSizes" role="group" aria-label="Fragrance details size"></div></div><p class="detail-price" id="detailPrice"></p><p class="dialog-description">Decant price is a temporary proportional estimate using the current listed price as an assumed 100 ml reference. Actual bottle sizes are unverified. Please confirm the decant price, availability, delivery charges and final total with the store. Images are illustrative; packaging may vary.</p>
-    <div class="detail-actions"><button class="button-primary" id="detailOrder" type="button">ADD TO CART <span aria-hidden="true">↗</span></button><button class="text-button" id="detailBuyNow" type="button">Order now ↗</button><button class="text-button" id="detailView" type="button">View in the edit ↗</button></div>
-  </div></dialog>
-
-  <dialog id="cartDialog" aria-labelledby="cartTitle"><div class="dialog-inner">
-    <button class="dialog-close" data-close type="button" aria-label="Close cart">×</button>
-    <p class="dialog-kicker">YOUR FRAGRANCE EDIT</p><h2 class="dialog-title" id="cartTitle" tabindex="-1" autofocus>Your cart.</h2>
-    <p class="dialog-description">Review your selected sizes and quantities. Prices are estimates; the store will confirm availability, delivery and the final total.</p>
-    <div id="cartEmpty" class="cart-empty"><p>Your cart is waiting for its first scent.</p><button class="text-button" id="continueShopping" type="button">Continue exploring ↗</button></div>
-    <div id="cartContents" hidden><div id="cartItems"></div><div class="totals"><span>Estimated subtotal</span><strong id="cartSubtotal" aria-live="polite"></strong></div><p class="order-fine-print">Delivery and payment are confirmed separately. Items remain in your cart until you remove them; submitting an enquiry does not confirm an order.</p><button class="button-primary form-submit" id="checkoutCart" type="button">CHECKOUT <span aria-hidden="true">↗</span></button></div>
-    <p class="sr-only" id="cartAnnouncement" aria-live="polite"></p>
-  </div></dialog>
-
-  <dialog id="orderDialog" aria-labelledby="orderTitle" aria-describedby="orderIntroduction"><div class="dialog-inner">
-    <button class="dialog-close" data-close type="button" aria-label="Close order form">×</button>
-    <p class="dialog-kicker">YOUR NEXT SIGNATURE</p><h2 class="dialog-title" id="orderTitle">Make it yours.</h2><p class="dialog-description" id="orderIntroduction">Enter your billing and delivery details to request this fragrance. No payment is collected here. The store will confirm your order.</p>
-    <form id="billingForm" action="https://formsubmit.co/lamordecants@gmail.com" method="POST" accept-charset="UTF-8">
-      <input type="hidden" name="_subject" id="orderSubject" value="New fragrance order — lamordecants"><input type="hidden" name="_template" value="table"><input type="hidden" name="Product" id="orderProductField"><input type="hidden" name="Unit price" id="orderUnitField"><input type="hidden" name="Size" id="orderSizeField"><input type="hidden" name="Pricing basis" value="TEMPORARY ESTIMATE: original listed price divided by assumed 100 ml reference, multiplied by selected ml. Reference bottle sizes unverified. Store must confirm actual decant price."><input type="hidden" name="Product subtotal" id="orderSubtotalField"><input type="hidden" name="Cart items" id="cartItemsField" disabled><input type="hidden" name="Total units" id="cartUnitsField" disabled><input type="hidden" name="Order reference" id="orderReference"><input type="hidden" name="Delivery charges" value="To be confirmed by the store"><input type="hidden" name="Payment status" value="No payment collected. Store must confirm availability, final total and payment instructions.">
-      <div class="honeypot" aria-hidden="true"><label>Leave this field empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
-      <div id="cartCheckoutSummary" class="checkout-cart-summary" hidden></div>
-      <div class="order-summary" id="singleOrderSummary"><img id="orderImage" alt="" width="64" height="72"><div class="summary-copy"><strong id="orderProduct"></strong><small id="orderUnit"></small></div><div class="quantity"><button id="quantityMinus" type="button" aria-label="Decrease quantity">−</button><label class="sr-only" for="quantity">Quantity</label><input id="quantity" name="quantity" type="number" min="1" max="99" step="1" value="1" inputmode="numeric" required><button id="quantityPlus" type="button" aria-label="Increase quantity">+</button></div></div>
-      <div class="size-selector order-size-selector"><p class="size-label">DECANT SIZE</p><div class="size-options" id="orderSizes" role="group" aria-label="Order decant size"></div></div>
-      <div class="form-grid">
-        <label class="field" for="customerName">Full name *<input id="customerName" name="name" autocomplete="name" maxlength="120" required></label>
-        <label class="field" for="customerPhone">Phone number *<input id="customerPhone" name="phone" type="tel" autocomplete="tel" maxlength="40" minlength="6" required></label>
-        <label class="field wide" for="customerEmail">Email (optional)<input id="customerEmail" name="email" type="email" autocomplete="email" maxlength="180" placeholder="Optional — a phone number is enough"></label>
-        <label class="field wide" for="customerAddress">Billing & delivery address *<input id="customerAddress" name="address" autocomplete="street-address" maxlength="240" required></label>
-        <label class="field" for="customerCity">City *<input id="customerCity" name="city" autocomplete="address-level2" maxlength="100" required></label>
-        <label class="field" for="customerCountry">Country *<input id="customerCountry" name="country" autocomplete="country-name" value="Bangladesh" maxlength="100" required></label>
-        <label class="field" for="customerPostal">Postal code (optional)<input id="customerPostal" name="postal" autocomplete="postal-code" maxlength="24"></label>
-        <label class="field wide" for="orderNotes">Order notes (optional)<textarea id="orderNotes" name="notes" rows="2" maxlength="400" placeholder="Bottle size questions, separate delivery address or special requests"></textarea></label>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div>
+        <span class="footer-brand">LAMORDECANTS</span>
+        <p class="footer-note">The fragrance edit by lamordecants. Prices in Bangladeshi taka.</p>
       </div>
-      <div class="totals"><span>Estimated subtotal</span><strong id="orderSubtotal" aria-live="polite"></strong></div>
-      <p class="order-fine-print">Prices are temporary estimates based on an assumed 100 ml reference. The store must confirm actual decant prices, delivery charges and final total before payment. Do not enter card numbers, PINs or passwords.</p>
-      <p class="order-fine-print">By placing an order, you agree to send these details through FormSubmit to lamordecants for order processing. Fields marked * are required.</p>
-      <button class="button-primary form-submit" id="placeOrder" type="submit">PLACE ORDER <span aria-hidden="true">↗</span></button>
-      <div class="order-backup">
-        <p class="backup-label">Prefer WhatsApp, or having trouble submitting?</p>
-        <a class="button-whatsapp" id="whatsappOrder" href="https://wa.me/8801743599248" target="_blank" rel="noopener noreferrer" aria-describedby="whatsappHint">ORDER VIA WHATSAPP <span aria-hidden="true">↗</span></a>
-        <p class="order-fine-print" id="whatsappHint">Opens a prepared message with the order and contact details entered above. Review it and tap Send in WhatsApp. If the email submission failed, return here to use this backup. Check with the store before resending to avoid duplicate orders.</p>
+      <div class="footer-links">
+        <a href="tel:+8801743599248">Contact</a>
+        <a href="/cdn-cgi/l/email-protection#e28e838f8d90868781838c9691a2858f838b8ecc818d8f">Send email</a>
+        <a href="#" id="backToTop">Back to top ↑</a>
       </div>
-      <p class="form-status" id="orderStatus" role="status" aria-live="polite"></p>
-    </form>
-  </div></dialog>
+    </div>
+  </footer>
+
+  <!-- FLOATING EDITORIAL CONCIERGE BUTTON -->
+  <a class="chat-fab" id="chatFab" href="https://wa.me/8801743599248" target="_blank" rel="noopener noreferrer" aria-label="Chat with lamordecants on WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 3.5c-5 0-9 3.3-9 7.5 0 2.3 1.2 4.3 3.1 5.7L5.4 20.5l4.3-2.3c.7.2 1.5.3 2.3.3 5 0 9-3.4 9-7.5S17 3.5 12 3.5z"/>
+      <circle cx="8" cy="11" r="1.2" fill="#F2E8DA"/>
+      <circle cx="12" cy="11" r="1.2" fill="#F2E8DA"/>
+      <circle cx="16" cy="11" r="1.2" fill="#F2E8DA"/>
+    </svg>
+  </a>
+
+  <!-- DIALOG 1: FRAGRANCE DETAILS -->
+  <dialog id="detailDialog" aria-labelledby="detailTitle" aria-describedby="detailDescription">
+    <div class="dialog-inner">
+      <button class="dialog-close" data-close type="button" aria-label="Close fragrance details">×</button>
+      <p class="dialog-kicker" id="detailBrand"></p>
+      <h2 class="dialog-title" id="detailTitle" tabindex="-1" autofocus></h2>
+      <img class="detail-image" id="detailImage" alt="" width="500" height="250">
+      <p class="dialog-description" id="detailDescription"></p>
+      <ul class="notes" id="detailNotes" aria-label="Scent character"></ul>
+      <div class="size-selector">
+        <p class="size-label">CHOOSE YOUR DECANT SIZE</p>
+        <div class="size-options" id="detailSizes" role="group" aria-label="Fragrance details size"></div>
+      </div>
+      <p class="detail-price" id="detailPrice"></p>
+      <p class="order-fine-print">Decant price is a temporary proportional estimate using the current listed price as an assumed 100 ml reference. Actual bottle sizes are unverified. Please confirm the decant price, availability, delivery charges and final total with the store.</p>
+      <div class="detail-actions">
+        <button class="pill-btn pill-btn--filled" id="detailOrder" type="button">ADD TO CART <span aria-hidden="true">↗</span></button>
+        <button class="text-link-editorial" id="detailBuyNow" type="button">Order now ↗</button>
+        <button class="text-link-editorial" id="detailView" type="button">View in featured ↗</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- DIALOG 2: MULTI-FRAGRANCE CART -->
+  <dialog id="cartDialog" aria-labelledby="cartTitle">
+    <div class="dialog-inner">
+      <button class="dialog-close" data-close type="button" aria-label="Close cart">×</button>
+      <p class="dialog-kicker">YOUR FRAGRANCE EDIT</p>
+      <h2 class="dialog-title" id="cartTitle" tabindex="-1" autofocus>YOUR CART</h2>
+      <p class="dialog-description">Review your selected sizes and quantities. Prices are estimates; the store will confirm availability, delivery and the final total.</p>
+      <div id="cartEmpty" class="cart-empty">
+        <p>Your cart is waiting for its first scent.</p>
+        <button class="text-link-editorial" id="continueShopping" type="button">Continue exploring ↗</button>
+      </div>
+      <div id="cartContents" hidden>
+        <div id="cartItems"></div>
+        <div class="totals">
+          <span>Estimated subtotal</span>
+          <strong id="cartSubtotal" aria-live="polite"></strong>
+        </div>
+        <p class="order-fine-print">Delivery and payment are confirmed separately. Items remain in your cart until you remove them; submitting an enquiry does not confirm an order.</p>
+        <button class="pill-btn pill-btn--filled form-submit" id="checkoutCart" type="button">PROCEED TO CHECKOUT <span aria-hidden="true">↗</span></button>
+      </div>
+      <p class="sr-only" id="cartAnnouncement" aria-live="polite"></p>
+    </div>
+  </dialog>
+
+  <!-- DIALOG 3: CHECKOUT / ORDER REQUEST -->
+  <dialog id="orderDialog" aria-labelledby="orderTitle" aria-describedby="orderIntroduction">
+    <div class="dialog-inner">
+      <button class="dialog-close" data-close type="button" aria-label="Close order form">×</button>
+      <p class="dialog-kicker">YOUR NEXT SIGNATURE</p>
+      <h2 class="dialog-title" id="orderTitle">MAKE IT YOURS</h2>
+      <p class="dialog-description" id="orderIntroduction">Enter your billing and delivery details to request this fragrance. No payment is collected here. The store will confirm your order.</p>
+
+      <form id="billingForm" action="https://formsubmit.co/lamordecants@gmail.com" method="POST" accept-charset="UTF-8">
+        <input type="hidden" name="_subject" id="orderSubject" value="New fragrance order — lamordecants">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="Product" id="orderProductField">
+        <input type="hidden" name="Unit price" id="orderUnitField">
+        <input type="hidden" name="Size" id="orderSizeField">
+        <input type="hidden" name="Pricing basis" value="TEMPORARY ESTIMATE: original listed price divided by assumed 100 ml reference, multiplied by selected ml. Store must confirm actual decant price.">
+        <input type="hidden" name="Product subtotal" id="orderSubtotalField">
+        <input type="hidden" name="Cart items" id="cartItemsField" disabled>
+        <input type="hidden" name="Total units" id="cartUnitsField" disabled>
+        <input type="hidden" name="Order reference" id="orderReference">
+        <input type="hidden" name="Delivery charges" value="To be confirmed by the store">
+        <input type="hidden" name="Payment status" value="No payment collected. Store must confirm availability, final total and payment instructions.">
+        <div class="honeypot" aria-hidden="true"><label>Leave empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+
+        <div id="cartCheckoutSummary" class="checkout-cart-summary" hidden></div>
+
+        <div class="order-summary" id="singleOrderSummary">
+          <img id="orderImage" alt="" width="64" height="74">
+          <div class="summary-copy">
+            <strong id="orderProduct"></strong>
+            <small id="orderUnit"></small>
+          </div>
+          <div class="quantity">
+            <button id="quantityMinus" type="button" aria-label="Decrease quantity">−</button>
+            <label class="sr-only" for="quantity">Quantity</label>
+            <input id="quantity" name="quantity" type="number" min="1" max="99" step="1" value="1" inputmode="numeric" required>
+            <button id="quantityPlus" type="button" aria-label="Increase quantity">+</button>
+          </div>
+        </div>
+
+        <div class="size-selector">
+          <p class="size-label">DECANT SIZE</p>
+          <div class="size-options" id="orderSizes" role="group" aria-label="Order decant size"></div>
+        </div>
+
+        <div class="form-grid">
+          <label class="field" for="customerName">Full name *<input id="customerName" name="name" autocomplete="name" maxlength="120" required></label>
+          <label class="field" for="customerPhone">Phone number *<input id="customerPhone" name="phone" type="tel" autocomplete="tel" maxlength="40" minlength="6" required></label>
+          <label class="field wide" for="customerEmail">Email (optional)<input id="customerEmail" name="email" type="email" autocomplete="email" maxlength="180" placeholder="Optional — a phone number is enough"></label>
+          <label class="field wide" for="customerAddress">Billing & delivery address *<input id="customerAddress" name="address" autocomplete="street-address" maxlength="240" required></label>
+          <label class="field" for="customerCity">City *<input id="customerCity" name="city" autocomplete="address-level2" maxlength="100" required></label>
+          <label class="field" for="customerCountry">Country *<input id="customerCountry" name="country" autocomplete="country-name" value="Bangladesh" maxlength="100" required></label>
+          <label class="field" for="customerPostal">Postal code (optional)<input id="customerPostal" name="postal" autocomplete="postal-code" maxlength="24"></label>
+          <label class="field wide" for="orderNotes">Order notes (optional)<textarea id="orderNotes" name="notes" rows="2" maxlength="400" placeholder="Bottle size questions, separate delivery address or special requests"></textarea></label>
+        </div>
+
+        <div class="totals">
+          <span>Estimated subtotal</span>
+          <strong id="orderSubtotal" aria-live="polite"></strong>
+        </div>
+
+        <p class="order-fine-print">Prices are temporary estimates based on an assumed 100 ml reference. The store must confirm actual decant prices, delivery charges and final total before payment.</p>
+
+        <button class="pill-btn pill-btn--filled form-submit" id="placeOrder" type="submit">PLACE ORDER <span aria-hidden="true">↗</span></button>
+
+        <div class="order-backup">
+          <p class="backup-label">Prefer WhatsApp, or having trouble submitting?</p>
+          <a class="button-whatsapp" id="whatsappOrder" href="https://wa.me/8801743599248" target="_blank" rel="noopener noreferrer">ORDER VIA WHATSAPP <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <p class="form-status" id="orderStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </dialog>
+
   <button class="cart-bar" id="cartBar" type="button" hidden></button>
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-  <noscript><div class="no-script">Please enable JavaScript to browse all fragrances and place an order. You can also <a href="tel:+8801743599248">contact the store by phone</a>.</div></noscript>
-  <script type="application/json" id="product-data">[{"brand":"LATTAFA","name":"YARA","notes":"SWEET · CREAMY · FLORAL","description":"Soft pink vanilla, tropical fruit and orchid in a dreamy bottle.","price":5800,"image":null,"category":"women","accent":"#efc5ca","tagline":"A softer kind of statement."},{"brand":"LATTAFA","name":"ASAD BOURBON","notes":"WARM · VANILLA · SPICED","description":"Bourbon vanilla, nutmeg and woods with a confident dark finish.","price":5800,"image":"images/scent-02.webp","category":"men","accent":"#efc5ca","tagline":"Warmth, with a darker edge."},{"brand":"LATTAFA","name":"FAKHAR BLACK","notes":"WOODY · AROMATIC · REFINED","description":"Pride of Lattafa — polished black glass with a silver crest.","price":5500,"image":"images/scent-03.webp","category":"men","accent":"#efc5ca","tagline":"Quiet confidence. Lasting character."},{"brand":"THE LION","name":"GOLD EDITION","notes":"DARK · ORNATE · STATEMENT","description":"A sculpted gold lion on matte black glass.","price":6500,"image":"images/scent-04.webp","category":"unisex","accent":"#efc5ca","tagline":"Made to leave an impression."},{"brand":"RASASI","name":"HAWAS DIVA","notes":"FLORAL · FRUITY · FEMININE","description":"Orchid-purple glass, dew-kissed petals and a golden crown cap.","price":7500,"image":"images/scent-05.webp","category":"women","accent":"#efc5ca","tagline":"A little drama. A lot of presence."},{"brand":"RASASI","name":"HAWAS ELIXIR","notes":"WARM · LUXE · GOLDEN","description":"A mirror-gold bottle draped in satin.","price":8500,"image":"images/scent-06.webp","category":"men","accent":"#efc5ca","tagline":"The golden side of evening."},{"brand":"RAYHAAN","name":"KISS","notes":"SWEET · SOUR · ROMANTIC","description":"A bright blend of cherry and sweet florals behind golden lattice.","price":5000,"image":"images/scent-07.webp","category":"unisex","accent":"#efc5ca","tagline":"Sweetness with a playful twist."},{"brand":"JEAN PAUL GAULTIER","name":"LA BELLE","notes":"VANILLA · PEAR · SENSUAL","description":"The iconic torso bottle in raspberry crystal.","price":11500,"image":"images/scent-08.webp","category":"women","accent":"#efc5ca","tagline":"An invitation to indulge."},{"brand":"DOLCE & GABBANA","name":"THE ONE","notes":"AMBER · CITRUS · CLASSIC","description":"Golden amber juice with grapefruit, sage and warm spice.","price":12500,"image":"images/scent-09.webp","category":"men","accent":"#efc5ca","tagline":"Some things never go out of style."},{"brand":"VALENTINO","name":"UOMO · CORAL FANTASY","notes":"LAVENDER · VANILLA · STUDDED","description":"Rockstud glass in a vivid coral gradient.","price":14500,"image":"images/scent-10.webp","category":"men","accent":"#efc5ca","tagline":"Colour outside the ordinary."}]</script>
-  <script src="app.js"></script>
 
+  <!-- PRODUCT DATA WITH EDITORIAL PLACEHOLDER FALLBACKS -->
+  <script type="application/json" id="product-data">
+    [
+      {"brand": "LATTAFA", "name": "YARA", "notes": "SWEET · CREAMY · FLORAL", "description": "Soft pink vanilla, tropical fruit and orchid in a dreamy bottle.", "price": 5800, "image": "images/lattafa-yara.webp", "category": "women", "tagline": "A softer kind of statement."},
+      {"brand": "LATTAFA", "name": "ASAD BOURBON", "notes": "WARM · VANILLA · SPICED", "description": "Bourbon vanilla, nutmeg and woods with a confident dark finish.", "price": 5800, "image": "images/lattafa-asad-bourbon.webp", "category": "men", "tagline": "Warmth, with a darker edge."},
+      {"brand": "LATTAFA", "name": "FAKHAR BLACK", "notes": "WOODY · AROMATIC · REFINED", "description": "Pride of Lattafa — polished black glass with a silver crest.", "price": 5500, "image": "images/lattafa-fakhar-black.webp", "category": "men", "tagline": "Quiet confidence. Lasting character."},
+      {"brand": "THE LION", "name": "GOLD EDITION", "notes": "DARK · ORNATE · STATEMENT", "description": "A sculpted gold lion on matte black glass.", "price": 6500, "image": "images/the-lion-gold-edition.webp", "category": "unisex", "tagline": "Made to leave an impression."},
+      {"brand": "RASASI", "name": "HAWAS DIVA", "notes": "FLORAL · FRUITY · FEMININE", "description": "Orchid-purple glass, dew-kissed petals and a golden crown cap.", "price": 7500, "image": "images/rasasi-hawas-diva.webp", "category": "women", "tagline": "A little drama. A lot of presence."},
+      {"brand": "RASASI", "name": "HAWAS ELIXIR", "notes": "WARM · LUXE · GOLDEN", "description": "A mirror-gold bottle draped in satin.", "price": 8500, "image": "images/rasasi-hawas-elixir.webp", "category": "men", "tagline": "The golden side of evening."},
+      {"brand": "RAYHAAN", "name": "KISS", "notes": "SWEET · SOUR · ROMANTIC", "description": "A bright blend of cherry and sweet florals behind golden lattice.", "price": 5000, "image": "images/rayhaan-kiss.webp", "category": "unisex", "tagline": "Sweetness with a playful twist."},
+      {"brand": "JEAN PAUL GAULTIER", "name": "LA BELLE", "notes": "VANILLA · PEAR · SENSUAL", "description": "The iconic torso bottle in raspberry crystal.", "price": 11500, "image": "images/jean-paul-gaultier-la-belle.webp", "category": "women", "tagline": "An invitation to indulge."},
+      {"brand": "DOLCE & GABBANA", "name": "THE ONE", "notes": "AMBER · CITRUS · CLASSIC", "description": "Golden amber juice with grapefruit, sage and warm spice.", "price": 12500, "image": "images/dolce-gabbana-the-one.webp", "category": "men", "tagline": "Some things never go out of style."},
+      {"brand": "VALENTINO", "name": "UOMO · CORAL FANTASY", "notes": "LAVENDER · VANILLA · STUDDED", "description": "Rockstud glass in a vivid coral gradient.", "price": 14500, "image": "images/valentino-uomo-coral-fantasy.webp", "category": "men", "tagline": "Colour outside the ordinary."}
+    ]
+  </script>
+
+  <script src="app.js"></script>
 </body>
 </html>
