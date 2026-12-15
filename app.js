@@ -356,6 +356,7 @@
               const selectedIndex = Number(container.dataset.productIndex);
               selectedSizes[selectedIndex] = ml;
               refreshPrices();
+              sortProducts();
             });
             container.append(button);
           });
@@ -593,7 +594,11 @@
       document.querySelectorAll('[data-filter]').forEach(btn =>
         btn.addEventListener('click', () => chooseFilter(btn.dataset.filter))
       );
-      $('savedLink').addEventListener('click', () => chooseFilter('saved'));
+      $('savedLink').addEventListener('click', () => {
+        category = 'all';
+        $('search').value = '';
+        chooseFilter('saved');
+      });
       $('collectionLink').addEventListener('click', () => {
         $('search').value = '';
         chooseFilter('all');
@@ -696,16 +701,16 @@
         submit.textContent = 'CONTINUING…';
       });
 
-      $('sort').addEventListener('change', e => {
-        const mode = e.target.value;
+      function sortProducts() {
         const compare = {
           0: (a, b) => a - b,
-          1: (a, b) => products[a].price - products[b].price,
-          2: (a, b) => products[b].price - products[a].price,
+          1: (a, b) => unitPrice(a) - unitPrice(b),
+          2: (a, b) => unitPrice(b) - unitPrice(a),
           3: (a, b) => products[a].name.localeCompare(products[b].name)
-        }[mode];
+        }[$('sort').value];
         $('productGrid').append(...products.map((_, i) => i).sort(compare).map(i => cards[i]));
-      });
+      }
+      $('sort').addEventListener('change', sortProducts);
 
       renderCart();
       updateSavedUI();
