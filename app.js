@@ -450,8 +450,8 @@
         $('orderUnit').textContent = `${selectedSizes[orderIndex]} ml · ${money(unitPrice(orderIndex))} each (estimated)`;
         $('orderSubtotalField').value = valid ? money(unitPrice(orderIndex) * count) : '';
         $('orderSubject').value = `New fragrance order — ${p.brand} ${p.name} — ${selectedSizes[orderIndex]} ml`;
-        $('quantityMinus').disabled = !valid || count <= 1;
-        $('quantityPlus').disabled = !valid || count >= 99;
+        $('quantityMinus').disabled = valid && count <= 1;
+        $('quantityPlus').disabled = valid && count >= 99;
       }
 
       function openOrder(index) {
@@ -610,8 +610,14 @@
       });
 
       quantity.addEventListener('input', updateOrder);
-      $('quantityMinus').addEventListener('click', () => { quantity.stepDown(); updateOrder(); });
-      $('quantityPlus').addEventListener('click', () => { quantity.stepUp(); updateOrder(); });
+      $('quantityMinus').addEventListener('click', () => {
+        if (!quantity.validity.valid) quantity.value = '1'; else quantity.stepDown();
+        updateOrder();
+      });
+      $('quantityPlus').addEventListener('click', () => {
+        if (!quantity.validity.valid) quantity.value = '1'; else quantity.stepUp();
+        updateOrder();
+      });
 
       // Dialog Close & Lenis Resume
       for (const dialog of [detailDialog, orderDialog, cartDialog]) {
